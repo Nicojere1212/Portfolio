@@ -309,12 +309,35 @@ button:hover
 .project_image img{
     width:100%;
     border-radius:12px;
-    filter: grayscale(100%);
-    transition: filter 0.3s ease;
+    filter: grayscale(0%);
 }
 
-.project_image img:hover{
-    filter: grayscale(0%);
+.contact_alternative{
+    margin-top: 1.5rem;
+}
+
+.contact_details{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2rem;
+}
+
+
+
+.contact_details a{
+    color: var(--primary);
+}
+
+@media (hover: hover) and (pointer: fine){
+    .project_image img{
+        filter: grayscale(100%);
+        transition: filter 0.3s ease;
+    }
+
+    .project_image img:hover{
+        filter: grayscale(0%);
+    }
 }
 
 .project_content{
@@ -351,7 +374,7 @@ button:hover
 }
 
 .contact p{
-  max-width: 50%;  
+  max-width: 70%;  
 }
 /* Footer */
 footer{
@@ -373,4 +396,112 @@ footer p{
 
 .technologies{
     background: rgba(255,255,255,.02);
+}
+
+@media (max-width: 768px){
+    header{
+        flex-wrap: wrap;
+        padding: 18px 6%;
+    }
+
+    header nav{
+        order: 3;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .nav_links{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .nav_links li{
+        padding: 8px 12px;
+    }
+
+    .hero{
+        height: auto;
+        min-height: calc(100vh - 120px);
+        padding: 3rem 6%;
+    }
+
+    .hero h1{
+        font-size: clamp(2.75rem, 9vw, 4rem);
+    }
+
+    section{
+        padding: 5rem 6%;
+    }
+
+    section h2{
+        font-size: clamp(2rem, 7vw, 2.8rem);
+        margin-bottom: 2rem;
+    }
+
+    .project,
+    .project.reverse{
+        flex-direction: column;
+        gap: 2rem;
+        margin: 4rem 0;
+    }
+
+    .project_image,
+    .project_content{
+        width: 100%;
+    }
+
+    .contact p{
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px){
+    body{
+        font-size: 16px;
+    }
+
+    header{
+        padding: 16px 5%;
+    }
+
+    .nav_links li{
+        padding: 8px;
+    }
+
+    .hero{
+        padding: 2.5rem 5%;
+    }
+
+    .hero h1{
+        font-size: clamp(2.4rem, 11vw, 3.5rem);
+    }
+
+    .hero_text .subtitle{
+        font-size: 1.2rem;
+    }
+
+    section{
+        padding: 4rem 5%;
+    }
+
+    .education-list-item-content{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .technologies_card{
+        padding: 0.75rem 1rem;
+    }
+
+    .contact p{
+        max-width: 100%;
+    }
+}
+
+.contact_details p{
+    max-width: 100%;
+    margin: 0;
 }
