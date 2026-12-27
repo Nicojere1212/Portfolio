@@ -47,12 +47,14 @@ body{
     font-weight: 500;
     font-size: 18px;
     text-decoration: none;
+    padding-top: 82px;
 }
 
 
 
 section{
     padding: 7rem 10%;
+    scroll-margin-top: 90px;
 }
 
 section h2{
@@ -82,12 +84,25 @@ header{
     justify-content: flex-end;
     align-items: center;
     padding: var(--header-padding);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    background: rgba(20, 22, 27, 0.96);
+    backdrop-filter: blur(12px);
 }
 
 
 .logo{
     cursor: pointer;
     margin-right: auto;
+}
+
+header nav{
+    margin-right: 1rem;
+}
+
+.menu-toggle{
+    display: none;
 }
 
 .nav_links{
@@ -109,7 +124,8 @@ color: #0088a9;
 }
 
 
-button{
+button,
+.resume-button{
 padding: 9px 25px;
 background-color: rgba(0,136,169,1);
 border: none;
@@ -119,7 +135,8 @@ transition: all 0.3s ease 0s;
 
 }
 
-button:hover 
+button:hover,
+.resume-button:hover
 {
     background-color: rgba(0,136,169,0.8);
 }
@@ -405,25 +422,66 @@ footer p{
     }
 
     header nav{
-        order: 3;
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
         width: 100%;
-        margin-top: 1rem;
+        margin: 0;
+        padding: 0.5rem 6% 1rem;
+        background: rgba(20, 22, 27, 0.98);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    header nav.is-open{
+        display: block;
+    }
+
+    .menu-toggle{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        margin-left: 1rem;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+    }
+
+    .menu-toggle span{
+        display: block;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: #edf0f1;
     }
 
     .nav_links{
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-direction: column;
         padding: 0;
     }
 
     .nav_links li{
-        padding: 8px 12px;
+        padding: 0;
+    }
+
+    .nav_links a{
+        display: block;
+        padding: 12px 0;
+    }
+
+    .resume-link{
+        margin-left: 0.75rem;
     }
 
     .hero{
         height: auto;
-        min-height: calc(100vh - 120px);
+        min-height: calc(100vh - 80px);
+        min-height: calc(100svh - 80px);
         padding: 3rem 6%;
     }
 
@@ -462,12 +520,9 @@ footer p{
         font-size: 16px;
     }
 
-    header{
-        padding: 16px 5%;
-    }
-
-    .nav_links li{
-        padding: 8px;
+    header nav{
+        padding-right: 5%;
+        padding-left: 5%;
     }
 
     .hero{
@@ -498,6 +553,12 @@ footer p{
 
     .contact p{
         max-width: 100%;
+    }
+}
+
+@media (max-width: 768px){
+    body{
+        padding-top: 80px;
     }
 }
 
